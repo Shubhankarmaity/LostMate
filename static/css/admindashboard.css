@@ -1,0 +1,221 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f8fc;
+    margin: 0;
+    color: #232e47;
+}
+
+.admin-main {
+    display: flex;
+    flex-direction: row;
+    min-height: 90vh;
+    background: #f8fbff;
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(145deg, #f3f6fa 60%, #dde7f7 100%);
+    box-shadow: 3px 0 18px #c5d2ee25;
+    padding: 25px 12px;
+    min-height: 100vh;
+    border-right: 1.5px solid #e4e9f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.profile-card {
+    background: #fff;
+    box-shadow: 0 2px 12px #bbcbe820;
+    border-radius: 14px;
+    padding: 28px 18px 20px 18px;
+    max-width: 240px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+}
+.profile-avatar {
+    background: #f3f7fa;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.3em;
+    margin-bottom: 13px;
+    box-shadow: 0 7px 20px #c6defa30;
+}
+.profile-name {
+    margin: 0;
+    font-size: 1.2em;
+    color: var(--primary, #1c3879);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.profile-email, .profile-field {
+    font-size: 1em;
+    color: #657395;
+    margin-bottom: 5px;
+}
+hr {
+    width: 80%;
+    margin: 10px auto;
+    border: none;
+    border-bottom: 1px solid #dde0ef;
+}
+
+/* ---- Main Content ---- */
+.admin-content {
+    flex: 1;
+    padding: 35px 5vw 25px 5vw;
+    max-width: 950px;
+    min-width: 0;
+}
+.admin-content h2 {
+    font-size: 1.35em;
+    font-weight: 700;
+    color: #254178;
+    margin-bottom: 22px;
+}
+.admin-switcher {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+.admin-switcher button {
+    background: var(--accent, #436aaa);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 19px;
+    font-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #abc5ee1a;
+    transition: 0.14s background;
+    outline: none;
+}
+.admin-switcher button.active, .admin-switcher button:hover {
+    background: var(--secondary, #2f68bc);
+    color: #fff;
+}
+
+/* ---- Item Cards ---- */
+.admin-item-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 12px;
+}
+.admin-item-card {
+    background: #fff;
+    border-radius: 13px;
+    box-shadow: 0 2px 13px #b8cbf123;
+    padding: 18px 17px;
+    max-width: 285px;
+    min-width: 205px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+    border: 2px solid #f0f2f9;
+    position: relative;
+}
+.admin-item-card.claimed { border-color: #62cb72; }
+.admin-item-card.unclaimed { border-color: #e6a106; }
+
+.item-photo { 
+    width: 75px; height: 75px;
+    border-radius: 11px;
+    margin: 0 auto 12px auto;
+    background: #f1f5fa;
+    box-shadow: 0 1px 6px #adc4e421;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+}
+.item-photo img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+.item-info {
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+.item-info strong, .lost-report-card strong { color: #205599; }
+.item-info .status {
+    font-weight: bold;
+    color: #47ba63;
+}
+.admin-item-card.unclaimed .item-info .status { color: #e6a106; }
+.claim-details {
+    margin-top: 7px;
+    padding: 9px 9px 7px 9px;
+    background: #f5fbec;
+    border-radius: 8px;
+    color: #186a21;
+    font-size: .98em;
+    word-break: break-all;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 7px;
+}
+.admin-actions .claim-btn, .admin-actions .delete-btn {
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background 0.12s;
+}
+.admin-actions .claim-btn {
+    background: var(--secondary, #51b35a);
+    color: #fff;
+}
+.admin-actions .claim-btn[disabled] {
+    background: #c2e4c0;
+    color: #567a58;
+    cursor: not-allowed;
+}
+.admin-actions .delete-btn {
+    background: #e95a6a;
+    color: #fff;
+}
+.admin-actions .delete-btn:hover { background: #c91b32; }
+.admin-actions .claim-btn:not([disabled]):hover { background: #348c3b; }
+
+/* ---- Lost Reports ---- */
+.admin-lost-report-list {
+    margin-top: 18px;
+}
+.lost-report-card {
+    background: #fff5e1;
+    border: 1.5px solid #ffdba3;
+    border-radius: 11px;
+    padding: 16px 15px 10px 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 7px #ffecc133;
+    font-size: 1em;
+}
+.lost-report-card strong { color: #b97c16; }
+
+/* ---- Responsive Design ---- */
+@media (max-width: 900px) {
+    .admin-main { flex-direction: column; }
+    .sidebar { min-height: auto; width: 100%; border-right: none; border-bottom: 1px solid #e6eaf6; }
+    .profile-card { margin-bottom: 15px; }
+    .admin-content { padding: 25px 2vw 20px 2vw; }
+    .admin-item-list { gap: 13px; }
+}
+@media (max-width: 600px) {
+    .admin-actions button { flex: 1; font-size: 0.98em;}
+    .admin-main { padding: 0;}
+    .sidebar { padding: 16px 4px;}
+    .profile-card { max-width: 100%; padding: 14px 7px; }
+    .admin-content { padding: 7px 2vw 12px 2vw; }
+    .admin-item-card, .lost-report-card { min-width: 120px; padding: 9px 6px; }
+}

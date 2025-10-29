@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard | LostMate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/homepage.css">
+    <link rel="stylesheet" href="/static/css/userdashboard.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="brand" onclick="window.location.href='/'">LostMate</div>
+            <div class="nav-actions">
+                <select id="theme-switcher" title="Switch Theme">
+                    <option value="default">🌤️ Blue</option>
+                    <option value="dark">🌙 Dark</option>
+                    <option value="green">🌳 Green</option>
+                    <option value="pink">🌸 Pink</option>
+                    <option value="classic">📜 Classic</option>
+                </select>
+                <span class="user-name" style="font-weight:600;color:var(--primary);background:var(--lightbg);padding:7px 19px;border-radius:20px;margin-left:8px;">
+                    👤 {{ user.name }}
+                </span>
+            </div>
+        </div>
+    </header>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+         {% if messages %}
+        <div id="alerts">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+
+
+    <main class="dashboard-main">
+        <aside class="sidebar">
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <span>🙎‍♂️</span>
+                </div>
+                <h3 class="profile-name">{{ user.name }}</h3>
+                <p class="profile-email">{{ user.email }}</p>
+                <hr>
+                <p class="profile-field"><b>Mobile:</b> {{ user.mobile }}</p>
+            </div>
+        </aside>
+
+        <section class="dashboard-content">
+            <div class="dashboard-cards">
+                <div class="dash-question">
+                    <p>Have you lost anything?</p>
+                    <button class="report-btn" id="lost-btn">Report Lost Item</button>
+                </div>
+                <div class="dash-question">
+                    <p>Have you found anything?</p>
+                    <button class="report-btn" id="found-btn">Report Found Item</button>
+                </div>
+            </div>
+            <div class="explore-items-block">
+                <button class="explore-btn" onclick="window.location.href='/explore-items'">
+                    &#128269; Explore Lost Items
+                </button>
+            </div>
+        </section>
+    </main>
+
+   <!-- Lost Item Modal with Place & Date fields -->
+<div class="modal-backdrop" id="lost-modal" style="display:none;">
+    <div class="modal-box">
+        <span class="close-modal" onclick="closeModal('lost-modal')">&times;</span>
+        <h2>Report Lost Item</h2>
+        <form action="{{ url_for('report_item') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="item_type" value="lost">
+            <label>Item Name*</label>
+            <input type="text" name="item_name" required>
+            <label>Add Picture (jpg, jpeg, png)</label>
+            <input type="file" name="item_img" accept=".jpg,.jpeg,.png">
+            <label>Description*</label>
+            <textarea name="item_desc" required></textarea>
+            <label>Where did you lose it?*</label>
+            <input type="text" name="loss_place" required>
+            <label>When did you lose it?*</label>
+            <input type="date" name="loss_date" required>
+            <button type="submit" class="modal-submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+<!-- Found Item Modal with Place & Date fields -->
+<div class="modal-backdrop" id="found-modal" style="display:none;">
+    <div class="modal-box">
+        <span class="close-modal" onclick="closeModal('found-modal')">&times;</span>
+        <h2>Report Found Item</h2>
+        <form action="{{ url_for('report_item') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="item_type" value="found">
+            <label>Item Name*</label>
+            <input type="text" name="item_name" required>
+            <label>Add Picture (jpg, jpeg, png)</label>
+            <input type="file" name="item_img" accept=".jpg,.jpeg,.png">
+            <label>Description*</label>
+            <textarea name="item_desc" required></textarea>
+            <label>Where did you find it?*</label>
+            <input type="text" name="found_place" required>
+            <label>When did you find it?*</label>
+            <input type="date" name="found_date" required>
+            <button type="submit" class="modal-submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+
+    <footer>
+        <div>
+            &copy; 2025 LostMate | All rights reserved.
+        </div>
+    </footer>
+    <script src="/static/script/home-action.js"></script>
+    <script src="/static/script/userdashboard.js"></script>
+    <script>
+        // Simple modal open/close logic
+        document.getElementById("lost-btn").onclick = function() {
+            document.getElementById("lost-modal").style.display = "flex";
+        }
+        document.getElementById("found-btn").onclick = function() {
+            document.getElementById("found-modal").style.display = "flex";
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+        // Modal close on click outside modal-box
+        document.querySelectorAll('.modal-backdrop').forEach(function(back) {
+            back.onclick = function(e) {
+                if (e.target === back) closeModal(back.id);
+            }
+        });
+        // Close on Escape key
+        window.onkeydown = function(e) {
+            if (e.key === "Escape") {
+                document.querySelectorAll('.modal-backdrop').forEach(function(back) {
+                    back.style.display = 'none';
+                });
+            }
+        }
+
+        // In your userdashboard.html (or base HTML file), before </body>:
+        setTimeout(function() {
+        document.querySelectorAll(".alert").forEach(function(alert){
+        alert.style.opacity = '0';
+        setTimeout(function(){ alert.style.display = 'none'; }, 400);
+        });
+        }, 2000);
+
+    </script>
+</body>
+</html>

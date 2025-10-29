@@ -1,0 +1,25 @@
+# LostMate - Campus Lost & Found System
+# Python Dependencies
+
+# Core Framework
+Flask
+Werkzeug
+
+# Database
+# SQLite3 is included with Python standard library
+
+# Utilities
+Jinja2
+MarkupSafe
+itsdangerous
+click
+
+# Optional: For production deployment
+# gunicorn==21.2.0
+# python-dotenv==1.0.0
+
+# Development dependencies (optional)
+# pytest==7.4.2
+# pytest-flask==1.2.0
+# black==23.7.0
+# flake8==6.0.0

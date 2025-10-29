@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard | LostMate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/css/homepage.css" />
+    <link rel="stylesheet" href="/static/css/admindashboard.css" />
+  </head>
+  <body>
+    <header>
+      <div class="navbar">
+        <div class="brand" onclick="window.location.href='/'">LostMate</div>
+        <div class="nav-actions">
+          <select id="theme-switcher" title="Switch Theme">
+            <option value="default">🌤️ Blue</option>
+            <option value="dark">🌙 Dark</option>
+            <option value="green">🌳 Green</option>
+            <option value="pink">🌸 Pink</option>
+            <option value="classic">📜 Classic</option>
+          </select>
+          <span
+            class="user-name"
+            style="
+              font-weight: 600;
+              color: var(--primary);
+              background: var(--lightbg);
+              padding: 7px 19px;
+              border-radius: 20px;
+              margin-left: 8px;
+            "
+          >
+            👑 {{ admin.name }}
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <aside class="sidebar">
+        <div class="profile-card">
+          <div class="profile-avatar">
+            <span>🧑</span>
+          </div>
+          <h3 class="profile-name">{{ admin.name }}</h3>
+          <p class="profile-email">{{ admin.email }}</p>
+          <hr />
+          <p class="profile-field"><b>Mobile:</b> {{ admin.mobile }}</p>
+        </div>
+      </aside>
+
+      <section class="admin-content">
+        <h2>Manage Reported Items &amp; User Claims</h2>
+        <div class="admin-switcher">
+          <button id="show-claimed-btn" class="active">Claimed Items</button>
+          <button id="show-unclaimed-btn">Unclaimed Items</button>
+          <button id="show-lost-report-btn">Lost Reports</button>
+        </div>
+
+        <!-- Claimed Items List -->
+        <div class="admin-item-list" id="claimed-list">
+          {% for item in claimed_items %}
+          <div class="admin-item-card claimed" data-itemid="{{ item.id }}">
+            <div class="item-photo">
+              <img
+                src="{{ item.photo or '/static/default.jpg' }}"
+                alt="Item photo"
+              />
+            </div>
+            <div class="item-info">
+              <div><strong>Name:</strong> {{ item.name }}</div>
+              <div>
+                <strong>Status:</strong>
+                <span class="status">Claimed</span>
+              </div>
+              <div class="claim-details">
+                <strong>Claimed By:</strong> {{ item.claimer_name or "N/A" }}<br />
+                <b>Email:</b> {{ item.claimer_email or "N/A" }}<br />
+                <b>Mobile:</b> {{ item.claimer_mobile or "N/A" }}<br />
+                <b>Claim Reason:</b> {{ item.claim_place or "N/A" }} ({{
+                item.claim_date or "N/A" }})
+              </div>
+            </div>
+            <div class="admin-actions">
+              <button class="claim-btn" disabled>Claimed</button>
+              
+                <form action="{{ url_for('delete_item', item_id=item.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="delete-btn" onclick="return confirm('Are you sure to delete this item?')">Delete</button>
+                </form>
+            </div>
+          </div>
+          {% else %}
+          <p>No claimed items yet.</p>
+          {% endfor %}
+        </div>
+
+        <!-- Unclaimed Items List -->
+        <div class="admin-item-list" id="unclaimed-list" style="display: none">
+          {% for item in unclaimed_items %}
+          <div class="admin-item-card unclaimed" data-itemid="{{ item.id }}">
+            <div class="item-photo">
+              <img
+                src="{{ item.photo or '/static/default.jpg' }}"
+                alt="Item photo"
+              />
+            </div>
+            <div class="item-info">
+              <div><strong>Name:</strong> {{ item.name }}</div>
+              <div>
+                <strong>Status:</strong>
+                <span class="status">Unclaimed</span>
+              </div>
+              <div><strong>Description:</strong> {{ item.description }}</div>
+            </div>
+            <div class="admin-actions">
+              <button class="claim-btn">Mark as Claimed</button>
+              
+                <form action="{{ url_for('delete_item', item_id=item.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="delete-btn" onclick="return confirm('Are you sure to delete this item?')">Delete</button>
+                </form>
+            </div>
+          </div>
+          {% else %}
+          <p>No unclaimed items.</p>
+          {% endfor %}
+        </div>
+
+        <!-- Lost Reports Section -->
+        <div
+          class="admin-lost-report-list"
+          id="lost-reports"
+          style="display: none"
+        >
+          <h3>Lost Item Reports</h3>
+          {% for item in lost_reports %}
+          <div class="lost-report-card">
+            <div>
+              <strong>Reported By (UserID):</strong> {{ item.report_by }}
+            </div>
+            <div><strong>Name:</strong> {{ item.name }}</div>
+            <div><strong>Date Lost:</strong> {{ item.upload_date }}</div>
+            <div><strong>Description:</strong> {{ item.description }}</div>
+          </div>
+          {% else %}
+          <p>No lost reports.</p>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>&copy; 2025 LostMate | All rights reserved.</div>
+    </footer>
+    <script src="/static/script/home-action.js"></script>
+    <script src="/static/script/admindashboard.js"></script>
+  </body>
+</html>

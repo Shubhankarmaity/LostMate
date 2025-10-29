@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>LostMate | Login</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+
+<body>
+    <div class="login-center">
+        <div class="login-box">
+            <h2>Login to LostMate</h2>
+
+            <!-- Flask Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <ul class="flashes">
+                {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% endwith %}
+
+            <form method="post" action="/login">
+                <label for="email">Email ID*</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="password">Password*</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <div class="new-user">
+                New to LostMate?
+                <a href="/signup">Create an account</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

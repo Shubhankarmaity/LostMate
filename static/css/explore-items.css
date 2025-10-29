@@ -1,0 +1,243 @@
+/* --------- Top Search and Filter Bar ---------- */
+.explore-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    background: var(--lightbg, #f3f6fb);
+    padding: 28px 0 20px 0;
+    flex-wrap: wrap;
+}
+#search-input {
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    font-size: 1em;
+    width: 220px;
+    background: #fff;
+    color: var(--text-main);
+    outline: none;
+    transition: border 0.14s;
+}
+#search-input:focus { border-color: var(--secondary);}
+#search-btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    background: var(--accent, #3669ad);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background .16s;
+}
+#search-btn:hover {
+    background: var(--secondary, #59aee0);
+}
+#filter-type, #filter-status {
+    padding: 8px 15px;
+    border-radius: 7px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    background: #fff;
+    color: var(--primary);
+}
+
+/* --------- Sections and Headings ---------- */
+.explore-section {
+    margin: 0 auto 32px auto;
+    max-width: 900px;
+    background: var(--card-gradient, #fff);
+    padding: 23px 2vw 20px 2vw;
+    border-radius: 19px;
+    box-shadow: 0 2px 15px #b7cde521;
+}
+.explore-section h2 {
+    color: var(--primary);
+    margin-bottom: 22px;
+    font-size: 1.24em;
+    letter-spacing: 1.3px;
+    text-align: left;
+    font-weight: 700;
+}
+
+/* --------- Item Card List ---------- */
+.explore-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    justify-content: flex-start;
+}
+.explore-card {
+    background: var(--white, #fff);
+    box-shadow: 0 2px 12px #bcc9e522;
+    border-radius: 13px;
+    padding: 15px 20px 19px 20px;
+    min-width: 170px;
+    max-width: 220px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    margin-bottom: 4px;
+    border: 2px solid #f1f4f8;
+    transition: border .13s, box-shadow .16s;
+}
+.explore-card[data-status="claimed"] {
+    border: 2px solid #47ba63;
+    opacity: 0.92;
+}
+.explore-card[data-status="unclaimed"] {
+    border: 2px solid #e6a106;
+}
+.explore-photo {
+    width: 85px;
+    height: 85px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    background: var(--lightbg, #f3f6fb);
+    box-shadow: 0 2px 5px #b6c5de33;
+    display: flex; align-items: center; justify-content: center;
+}
+.explore-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.explore-basic {
+    text-align: center;
+    margin-bottom: 11px;
+}
+.explore-name {
+    font-weight: 700;
+    font-size: 1.15em;
+    color: var(--accent, #3669ad);
+    display: inline-block;
+    margin-bottom: 3px;
+}
+.explore-date {
+    font-size: .99em;
+    color: var(--text-secondary, #375);
+    margin-bottom: 2px;
+    display: block;
+}
+
+/* --------- Claim Button ---------- */
+.explore-claim-btn {
+    padding: 9px 22px;
+    border-radius: 11px;
+    background: var(--primary, #284876);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    font-size: 1.03em;
+    letter-spacing: .5px;
+    cursor: pointer;
+    margin-top: 5px;
+    margin-bottom: 0;
+    transition: background .15s, transform .11s;
+    box-shadow: 0 1px 7px #bac8e527;
+}
+.explore-claim-btn:hover {
+    background: var(--secondary, #59aee0);
+    transform: scale(1.08);
+}
+
+/* --------- Modal (Claim) ---------- */
+.modal-backdrop {
+    position: fixed;
+    left: 0; top: 0; width: 100vw; height: 100vh;
+    background: rgba(75,80,120,0.33);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-box {
+    background: var(--white, #fff);
+    border-radius: 16px;
+    padding: 32px 28px 20px 28px;
+    min-width: 300px;
+    box-shadow: 0 6px 38px #b1bfd845;
+    position: relative;
+    max-width: 98vw;
+    width: 370px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    animation: popupAppear .23s cubic-bezier(.19,1,.22,1);
+}
+@keyframes popupAppear {
+    from {opacity:0; transform: scale(.86);}
+    to {opacity:1; transform: scale(1);}
+}
+.modal-box h2 {
+    margin-top:0;
+    text-align:center;
+    color: var(--primary, #284876);
+    font-size:1.13em;
+    font-weight:700;
+    margin-bottom: 14px;
+}
+
+.modal-box form {
+    display: flex; flex-direction: column;
+    gap: 9px;
+}
+.modal-box label {
+    font-weight:500;
+    color: var(--text-main, #263143);
+    margin-top:6px;
+}
+.modal-box input,
+.modal-box textarea {
+    padding:10px 7px;
+    border-radius:7px;
+    border:1px solid #d5dada;
+    margin-bottom:2px;
+    font-size:1em;
+    background: var(--lightbg, #f3f6fb);
+    color:var(--text-main, #263143);
+    resize: none;
+}
+.modal-box textarea { min-height: 44px; }
+.modal-submit {
+    background: var(--accent, #3669ad);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 0;
+    margin-top: 10px;
+    font-size:1.05em;
+    font-weight:700;
+    transition: background .14s,transform .12s;
+    cursor: pointer;
+}
+.modal-submit:hover {
+    background: var(--secondary, #59aee0);
+    transform: scale(1.049);
+}
+.close-modal {
+    position: absolute;
+    top: 13px;
+    right: 18px;
+    font-size: 1.37em;
+    color: var(--text-secondary, #4c5975);
+    cursor: pointer;
+    font-weight: bold;
+    transition: color .13s;
+}
+.close-modal:hover { color: var(--accent, #3669ad); }
+
+/* --------- Responsive --------- */
+@media (max-width:700px) {
+    .explore-list { gap:13px; }
+    .explore-section { padding:11px 2vw 12px 2vw; border-radius:12px;}
+    .explore-card { min-width: 140px; max-width:98vw; }
+}
+@media (max-width:500px) {
+    .explore-top-bar { flex-direction: column; gap:7px; padding:14px 0;}
+    .modal-box { padding:14px 5vw 14px 5vw; width:97vw; }
+}

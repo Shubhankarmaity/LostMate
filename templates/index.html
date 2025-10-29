@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found System for Campus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">
+</head>
+<body>
+    <!-- ======= Navbar ======= -->
+    <header>
+        <div class="navbar">
+            <div class="brand">LostMate</div>
+            <div class="nav-actions">
+                <select id="theme-switcher" title="Switch Theme">
+                    <option value="default">🌤️ Blue</option>
+                    <option value="dark">🌙 Dark</option>
+                    <option value="green">🌳 Green</option>
+                    <option value="pink">🌸 Pink</option>
+                    <option value="classic">📜 Classic</option>
+                </select>
+                <button onclick="window.location.href='{{ url_for('login') }}'">Login</button>
+                <button onclick="window.location.href='{{ url_for('signup') }}'">Signup</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======= Hero/Main Section with Slider ======= -->
+    <main>
+        <section class="hero-slider">
+            <div class="slider">
+                <img src="{{ url_for('static', filename='uploads/image.png') }}" class="slide active" alt="Campus photo 1">
+                <img src="{{ url_for('static', filename='uploads/image1.png') }}" class="slide" alt="Campus photo 2">
+                <!-- Add more images as desired -->
+            </div>
+            <div class="hero-overlay">
+                <h1>Lost &amp; Found System for Campus</h1>
+                <p class="tagline">"Find your lost items. Help return what you find."</p>
+                <p class="desc">
+                    Welcome to <b>LostMate</b> — your trusted platform to post, search, and claim lost or found objects around the university.
+                </p>
+                <p class="scroll-down">&#8595; Scroll down to get started! &#8595;</p>
+            </div>
+            <div class="slider-controls">
+                <span class="dot active" onclick="showSlide(0)"></span>
+                <span class="dot" onclick="showSlide(1)"></span>
+                <!-- Add/Remove dots to match images -->
+            </div>
+        </section>
+
+        <!-- ======= Guide Section ======= -->
+        <section class="guide-section">
+            <h2>How LostMate Works</h2>
+            <div class="steps">
+                <div class="step-card">
+                    <span class="step-icon">🔒</span>
+                    <h3>Step 1</h3>
+                    <p>Login or Signup to access the platform.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-icon">📷</span>
+                    <h3>Step 2</h3>
+                    <p>Report lost or found items with clear details and photos.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-icon">🔍</span>
+                    <h3>Step 3</h3>
+                    <p>Browse or search all listed items in the campus community.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-icon">🤝</span>
+                    <h3>Step 4</h3>
+                    <p>Claim an item or coordinate its safe return with the owner.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======= Action/Questions Section ======= -->
+        <section class="action-section">
+            <h2>Ready to Help or Need Help?</h2>
+            <div class="questions">
+                <div class="q-block">
+                    <p>Have you lost something?</p>
+                </div>
+                <div class="q-block">
+                    <p>Have you found something?</p>
+                </div>
+            </div>
+            <p class="action-note">To report, please <b>Login</b> or <b>Signup</b> first.</p>
+            <div class="action-buttons">
+                <button onclick="window.location.href='{{ url_for('login') }}'">Login</button>
+                <button onclick="window.location.href='{{ url_for('signup') }}'">Signup</button>
+            </div>
+            <div class="explore-block">
+                <button id="explore-btn">Explore Lost Items</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======= Footer ======= -->
+    <footer>
+        <div>
+            &copy; 2025 LostMate | All rights reserved. | Designed for University Community
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script/home-action.js') }}"></script>
+</body>
+</html>

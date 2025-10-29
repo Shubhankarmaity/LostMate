@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Explore Items | LostMate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/homepage.css">
+    <link rel="stylesheet" href="/static/css/explore-items.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="brand" onclick="window.location.href='/'">LostMate</div>
+            <div class="nav-actions">
+                <select id="theme-switcher" title="Switch Theme">
+                    <option value="default">🌤️ Blue</option>
+                    <option value="dark">🌙 Dark</option>
+                    <option value="green">🌳 Green</option>
+                    <option value="pink">🌸 Pink</option>
+                    <option value="classic">📜 Classic</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="explore-main">
+        <section class="explore-top-bar">
+            <input type="text" id="search-input" placeholder="Search by item name">
+            <button id="search-btn">&#128269; Search</button>
+            <select id="filter-type">
+                <option value="">All Types</option>
+                <option value="lost">Lost</option>
+                <option value="found">Found</option>
+            </select>
+            <select id="filter-status">
+                <option value="">All Status</option>
+                <option value="claimed">Claimed</option>
+                <option value="unclaimed">Unclaimed</option>
+            </select>
+        </section>
+
+        <!-- LOST REPORTS SECTION -->
+        <section class="explore-section" id="lost-section">
+            <h2>Unresolved Lost Reports</h2>
+            <div class="explore-list" id="lost-list">
+                {% for item in lost_items %}
+                <div class="explore-card" data-type="lost" data-status="{{ item.status|e }}">
+                    <div class="explore-photo">
+                        <img src="{{ item.photo or '/static/default.jpg' }}" alt="Lost photo">
+                    </div>
+                    <div class="explore-basic">
+                        <span class="explore-name">{{ item.name }}</span>
+                        <span class="explore-date">Lost: {{ item.date_detail or item.upload_date }}</span>
+                        <span class="explore-place">Place: {{ item.place or "N/A" }}</span>
+                        <span class="explore-desc">{{ item.description|truncate(64) }}</span>
+                    </div>
+                    
+                </div>
+                {% else %}
+                <p>No lost items found.</p>
+                {% endfor %}
+            </div>
+        </section>
+        
+        <!-- FOUND ITEMS SECTION -->
+        <section class="explore-section" id="found-section">
+            <h2>Found Items</h2>
+            <div class="explore-list" id="found-list">
+                {% for item in found_items %}
+                <div class="explore-card" data-type="found" data-status="{{ item.status|e }}">
+                    <div class="explore-photo">
+                        <img src="{{ item.photo or '/static/default.jpg' }}" alt="Found photo">
+                    </div>
+                    <div class="explore-basic">
+                        <span class="explore-name">{{ item.name }}</span>
+                        <span class="explore-date">Found: {{ item.date_detail or item.upload_date }}</span>
+                        <span class="explore-place">Place: {{ item.place or "N/A" }}</span>
+                        <span class="explore-desc">{{ item.description|truncate(64) }}</span>
+                    </div>
+                    {% if item.status == 'unclaimed' %}
+                    <button class="explore-claim-btn" data-itemid="{{ item.id }}">Claim</button>
+                    {% else %}
+                    <button class="explore-claim-btn" disabled>Claimed</button>
+                    {% endif %}
+                </div>
+                {% else %}
+                <p>No found items available.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <!-- Claim Modal Dialog (example, JS to fill item_id in hidden) -->
+    <div class="modal-backdrop" id="claim-modal" style="display:none;">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeModal('claim-modal')">&times;</span>
+            <h2>Claim This Item</h2>
+            <form id="claim-form" method="POST">
+                <input type="hidden" name="item_id" id="modal-item-id"/>
+                <label>Your Name*</label>
+                <input type="text" name="claimer_name" required>
+                <label>Email ID*</label>
+                <input type="email" name="claimer_email" required>
+                <label>Mobile Number*</label>
+                <input type="tel" name="claimer_mobile" required pattern="[0-9]{10}">
+                <label>Where did you lose/find it?*</label>
+                <input type="text" name="claim_place" required>
+                <label>When (date)?*</label>
+                <input type="date" name="claim_date" required>
+                <button type="submit" class="modal-submit">Submit Claim</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div>
+            &copy; 2025 LostMate | All rights reserved.
+        </div>
+    </footer>
+    <script src="/static/script/home-action.js"></script>
+    <script src="/static/script/explore-items.js"></script>
+</body>
+</html>

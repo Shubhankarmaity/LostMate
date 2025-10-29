@@ -1,0 +1,97 @@
+@import url('homepage.css'); /* Import your main theme CSS if using, or copy theme vars at top */
+
+.login-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 73vh;
+    background: none;
+}
+.login-box {
+    background: var(--white, #fff);
+    box-shadow: var(--shadow, 0 4px 16px #bcc9e533);
+    padding: 32px 24px 22px 24px;
+    border-radius: 15px;
+    max-width: 340px;
+    width: 100%;
+}
+.login-box h2 {
+    margin-top:0;
+    margin-bottom:22px;
+    color: var(--primary, #284876);
+    text-align:center;
+    letter-spacing:1px;
+    font-size: 1.36em;
+    font-weight: 800;
+}
+.login-box form {
+    display: flex;
+    flex-direction: column;
+}
+.login-box label {
+    color: var(--text-main, #263143);
+    font-weight: 500;
+    margin-bottom: 3px;
+    margin-top: 10px;
+}
+.login-box input[type="email"], 
+.login-box input[type="password"], 
+.login-box select {
+    width: 100%;
+    padding: 10px 8px;
+    margin-bottom: 10px;
+    margin-top: 0;
+    border-radius: 7px;
+    border: 1px solid #dadada;
+    background: var(--lightbg, #f3f6fb);
+    font-size: 1em;
+    color: var(--text-main, #263143);
+    box-sizing: border-box;
+    outline: none;
+    transition: border 0.13s;
+}
+.login-box input:focus, 
+.login-box select:focus {
+    border: 1.4px solid var(--secondary, #59aee0);
+}
+.login-box button[type="submit"] {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px 0;
+    border-radius: 9px;
+    background: var(--accent, #3669ad);
+    color: #fff;
+    font-size: 1.11em;
+    font-weight: 700;
+    letter-spacing:.5px;
+    border: none;
+    cursor: pointer;
+    transition: background .17s, transform .13s;
+}
+.login-box button[type="submit"]:hover {
+    background: var(--secondary, #59aee0);
+    transform: scale(1.035);
+}
+
+.new-user {
+    text-align:center;
+    margin-top: 20px;
+    color: var(--text-secondary, #4c5975);
+    font-size: 1em;
+}
+.new-user a {
+    color: var(--accent, #3669ad);
+    font-weight: 500;
+    text-decoration: underline;
+    transition: color 0.13s;
+}
+.new-user a:hover {
+    color: var(--secondary, #59aee0);
+}
+
+/* Responsive */
+@media (max-width:600px) {
+    .login-box {
+        padding:18px 5vw 16px 5vw;
+    }
+}
